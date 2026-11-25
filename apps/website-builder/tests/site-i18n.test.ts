@@ -103,9 +103,25 @@ describe.each(PAGES)("%s.html", (page) => {
 
   it("offers the language selector and loads the scripts in order", () => {
     expect(doc.querySelector("[data-lang-switch]")).toBeTruthy();
-    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src"));
+    // The site's own scripts; the Google tag in <head> is checked separately below.
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((src) => !src?.startsWith("https://www.googletagmanager.com/"));
     // Every page shares three scripts; the contact page adds the inquiry form's.
     expect(scripts).toEqual(page === "contact" ? ["js/i18n-strings.js", "js/i18n.js", "js/main.js", "js/inquiry.js"] : ["js/i18n-strings.js", "js/i18n.js", "js/main.js"]);
+  });
+});
+
+describe("the Google tag", () => {
+  // Every page, including the two built apps, carries the owner's snippet as the first thing in <head>.
+  const files = [...PAGES.map((page) => `${page}.html`), "builder/index.html", "electron-builder/index.html"];
+
+  it.each(files)("is first in <head> of %s, exactly once", (file) => {
+    const doc = new JSDOM(read(file)).window.document;
+    const [loader, inline] = [...doc.head.children];
+    expect(loader?.tagName).toBe("SCRIPT");
+    expect(loader?.getAttribute("src")).toBe("https://www.googletagmanager.com/gtm.js?id=GTM-NSQ73H8C");
+    expect(loader?.hasAttribute("async")).toBe(true);
+    expect(inline?.textContent).toContain("window.dataLayer = window.dataLayer || [];");
+    expect(read(file).split("GTM-NSQ73H8C")).toHaveLength(2);
   });
 });
 
