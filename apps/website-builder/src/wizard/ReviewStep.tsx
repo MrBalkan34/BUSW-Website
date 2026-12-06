@@ -9,6 +9,7 @@ import { countryName } from "../pricing/regions";
 import { buildBriefPackage, selectionSummary } from "../submission/brief";
 import { CLIENT_FIELDS, validateClient } from "../submission/clientDetails";
 import { buildSubmission, submissionFingerprint } from "../submission/snapshot";
+import { trackConversion } from "../submission/analytics";
 import { failureMessage, SUBMISSION_URL, submitToBusw, type SubmitFailure } from "../submission/transport";
 import { downloadBlob } from "../storage/projectFile";
 import { EstimatePanel } from "./EstimatePanel";
@@ -61,6 +62,7 @@ export function ReviewStep() {
     if (result.ok) {
       setSubmitted({ reference: result.reference, at: payload.submission.submittedAt, fingerprint: submissionFingerprint(payload) });
       setSend({ phase: "idle" });
+      trackConversion("builder_submitted");
     } else {
       setSend({ phase: "failed", failure: result });
     }
@@ -240,6 +242,21 @@ export function ReviewStep() {
             {!sentCurrent && (
               <>
                 <CheckField label={t("review.ack")} checked={ack} onChange={setAck} hint={t("review.ackHint", { email: CONTACT_EMAIL })} />
+
+                <p className="hint">
+                  {rich("review.privacy", {
+                    policy: (
+                      <a href="/privacy.html" target="_blank" rel="noopener noreferrer">
+                        {t("review.privacyPolicy")}
+                      </a>
+                    ),
+                    cookies: (
+                      <button type="button" className="link-button" data-consent-open>
+                        {t("review.cookieSettings")}
+                      </button>
+                    ),
+                  })}
+                </p>
 
                 {send.phase === "failed" && (
                   <div className="error-box" role="alert">

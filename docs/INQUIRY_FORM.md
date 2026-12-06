@@ -75,7 +75,7 @@ functions with no build step). It sends through [Resend](https://resend.com)'s H
 ## Not decided (business decisions)
 
 - Whether and how quickly BUSW commits to reply. The site deliberately promises no response time.
-- A privacy notice and how long inquiries are kept. The form collects a name and an email address; the page says only
-  that they are sent to BUSW by email so BUSW can reply.
+- How long inquiries are kept. The form links to the draft privacy policy (`privacy.html`), which says no deletion date has
+  been set. It needs the owner's decision and legal review.
 - Whether to keep a record of inquiries beyond the inbox. Nothing is stored anywhere else.
 - The builder's "Submit to BUSW" is a separate path that reuses this email setup; see `SUBMISSION.md`.

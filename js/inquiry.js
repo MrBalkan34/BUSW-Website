@@ -213,6 +213,11 @@
         if (result.status === 200 && result.body && result.body.ok === true) {
           form.reset();
           showSent();
+          // A conversion for Google Ads, only if the visitor accepted cookies. It carries the kind of work asked about
+          // (a fixed choice from the form), never the name, email or message.
+          if (window.BUSW_CONSENT) {
+            window.BUSW_CONSENT.track("inquiry_sent", { inquiry_service: data.service });
+          }
         } else {
           showFailed(data, result.status === 400 && result.body && result.body.error === "invalid");
         }

@@ -71,6 +71,27 @@ conversion/remarketing requests (`googleads.g.doubleclick.net`, `www.google.com/
 no Google cookies. After a reload with "denied" stored: zero external requests, banner hidden. Same on the two builders.
 (The accept run sent real Google Ads page-view hits from `localhost`; they appear, if at all, as `localhost` traffic.)
 
+## Events
+
+Two conversion events are pushed to `dataLayer` through `BUSW_CONSENT.track`, so they exist only for visitors who accepted:
+
+| Event | When | Extra data |
+| --- | --- | --- |
+| `inquiry_sent` | The contact form's server answered that the message was delivered (never for "not sent") | `inquiry_service`: one of `website`, `electron`, `social`, `other` |
+| `builder_submitted` | The Website Builder's server accepted the submission and returned a reference | none |
+
+Neither carries a name, email address, message, price or reference. They do nothing in Google Ads until the container has a
+trigger (Custom Event with that name) and a conversion tag; that is set up in Tag Manager, not in this repository. The
+Electron builder sends nothing, so it has no event.
+
+## The privacy policy
+
+`privacy.html` (English and Turkish) is linked from every footer, the inquiry form's notice, the banner and the Website
+Builder's submit step. **It is a draft for legal review**: it describes what the code does today, and it leaves open the
+things the owner has to decide (the legal entity and address of the controller, a retention period, whether to keep a
+record of inquiries, the basis for transfers abroad to Vercel, Resend and Google). Update it whenever a new tag, form or
+processor is added.
+
 ## Changing things
 
 - Wording: `TEXT` in `js/consent.js`. Duration of a stored choice: `MAX_AGE_MS` in `js/consent-init.js`.

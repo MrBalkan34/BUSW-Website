@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-page="privacy">
+<head>
+  <script src="js/consent-init.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy policy — Balkan Universal Software Works</title>
+  <meta name="description" content="How Balkan Universal Software Works (BUSW) handles personal data: the inquiry form, the website builder, cookies and Google advertising tags, who receives your data and your rights." />
+  <link rel="canonical" href="https://www.busoftwareworks.com/privacy.html" />
+  <link rel="icon" href="assets/busw-icon-v2-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/busw-icon-v2-180.png" sizes="180x180" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.busoftwareworks.com/privacy.html" />
+  <meta property="og:site_name" content="Balkan Universal Software Works (BUSW)" />
+  <meta property="og:title" content="Privacy policy — Balkan Universal Software Works" />
+  <meta property="og:description" content="How Balkan Universal Software Works (BUSW) handles personal data: the inquiry form, the website builder, cookies and Google advertising tags, who receives your data and your rights." />
+  <meta property="og:image" content="https://www.busoftwareworks.com/assets/busw-social-preview-v2.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BUSW, Balkan Universal Software Works: apps, websites, solutions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy policy — Balkan Universal Software Works" />
+  <meta name="twitter:description" content="How Balkan Universal Software Works (BUSW) handles personal data: the inquiry form, the website builder, cookies and Google advertising tags, who receives your data and your rights." />
+  <meta name="twitter:image" content="https://www.busoftwareworks.com/assets/busw-social-preview-v2.png" />
+  <meta name="twitter:image:alt" content="BUSW, Balkan Universal Software Works: apps, websites, solutions" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Hides the page for a moment when the Turkish text is about to replace the English, so it does not flash.
+    (function () {
+      try {
+        var asked = new URLSearchParams(location.search).get("lang");
+        var lang = asked === "tr" || asked === "en" ? asked : localStorage.getItem("busw.lang") || (navigator.language || "").slice(0, 2);
+        if (lang === "tr") {
+          document.documentElement.className += " i18n-loading";
+          setTimeout(function () { document.documentElement.classList.remove("i18n-loading"); }, 1500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" title="Balkan Universal Software Works"><img src="assets/busw-logo-112.png" alt="Balkan Universal Software Works" width="56" height="56" /></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+        <ul class="nav-list" id="primary-nav">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="products.html" data-i18n="nav.products">Products</a></li>
+          <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" class="nav-cta" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" data-lang-switch></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <h1 data-i18n="p.title">Privacy policy</h1>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <p class="fine-print" data-i18n="p.updated">Last updated: 6 December 2026. This policy is a draft pending legal review.</p>
+          <p data-i18n="p.intro">This page explains what personal data Balkan Universal Software Works (BUSW) collects through this website, why, who receives it and what you can do about it. We collect only what is described here.</p>
+          <h2 data-i18n="p.h.who">Who is responsible</h2>
+          <p data-i18n="p.who">BUSW runs busoftwareworks.com and is responsible for the personal data described here. You can reach us at contact@busoftwareworks.com.</p>
+          <h2 data-i18n="p.h.collect">What we collect and why</h2>
+          <h3 data-i18n="p.collect.form">The inquiry form (Contact page)</h3>
+          <p data-i18n="p.collect.formBody">If you send an inquiry we receive your name, your email address, the kind of work you are asking about and your message. We use them only to reply to you and to discuss your project. The form sends them to our inbox as an email; they are not saved anywhere else by the website.</p>
+          <h3 data-i18n="p.collect.builder">The Website Builder (“Submit to BUSW”)</h3>
+          <p data-i18n="p.collect.builderBody">If you submit a project from the Website Builder we receive the project you designed (its text, the images you added, the options you chose and the estimated price) and the details you entered: your name, your email address, your business name and any notes. They reach us as one email with an attached file. Until you submit, your work is saved only in your own browser.</p>
+          <h3 data-i18n="p.collect.electron">The Electron App Builder</h3>
+          <p data-i18n="p.collect.electronBody">The Electron App Builder (early preview) sends nothing to us. It keeps your work in your own browser, and you can download a brief to send us yourself by email.</p>
+          <h3 data-i18n="p.collect.email">Email</h3>
+          <p data-i18n="p.collect.emailBody">If you write to us by email we receive your address and what you send, and we use it to answer you.</p>
+          <h3 data-i18n="p.collect.tech">Technical data</h3>
+          <p data-i18n="p.collect.techBody">Our hosting provider receives your IP address and basic request information (such as the page and the browser) when you load a page or use the forms, which it needs to deliver the site and keep it secure. The forms also use your IP address briefly, in memory, to slow down floods of requests; we do not store it.</p>
+          <h2 data-i18n="p.h.cookies">Cookies and similar storage</h2>
+          <p data-i18n="p.cookies.own">On your device the site stores your language choice, your cookie choice (with the date, for 12 months) and, in the builders, your unfinished project. These stay in your browser, are not sent to us and are not used to track you. You can clear them in your browser settings.</p>
+          <p data-i18n="p.cookies.google">We also use Google Tag Manager and Google Ads to measure how our advertising performs and to show relevant ads. These load only if you click Accept on the cookie banner. If you do, Google may set cookies and receive your IP address, device and browser information and the pages you view, under its own privacy policy. If you click Decline, or do not choose, nothing is loaded from Google.</p>
+          <p data-i18n="p.cookies.change">You can change your choice at any time with “Cookie settings” in the footer of every page. Declining after accepting removes Google's cookies for this site and stops further measurement.</p>
+          <p data-i18n-html="p.cookies.link">Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+          <h2 data-i18n="p.h.share">Who receives your data</h2>
+          <p data-i18n="p.share.intro">We do not sell your data. These providers handle it for us:</p>
+          <ul>
+            <li data-i18n="p.share.vercel">Vercel, which hosts the website.</li>
+            <li data-i18n="p.share.resend">Resend, which delivers the inquiry form's and the builder's emails to our inbox.</li>
+            <li data-i18n="p.share.google">Google, only if you accepted cookies (see above).</li>
+          </ul>
+          <p data-i18n="p.share.abroad">These providers are companies based outside Türkiye, so your data may be processed abroad. By sending us an inquiry or a project you ask us to receive and process it for that purpose.</p>
+          <h2 data-i18n="p.h.keep">How long we keep it</h2>
+          <p data-i18n="p.keep">Inquiries and submissions stay in our email inbox. The website keeps no separate database of them. We have not set an automatic deletion date; you can ask us to delete your message at any time and we will. Your cookie choice is kept for 12 months in your browser.</p>
+          <h2 data-i18n="p.h.rights">Your rights</h2>
+          <p data-i18n="p.rights">You can ask us what personal data we hold about you, ask us to correct or delete it, object to how we use it and withdraw your consent at any time. These rights come from Turkish data protection law (KVKK, article 11) and, where it applies to you, the EU General Data Protection Regulation. Write to contact@busoftwareworks.com. You may also complain to the data protection authority where you live.</p>
+          <h2 data-i18n="p.h.changes">Changes</h2>
+          <p data-i18n="p.changes">If we change what we collect or how we use it, we will update this page and its date.</p>
+          <p><button type="button" class="btn btn-secondary" data-consent-open data-i18n="p.cookieButton">Cookie settings</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-name">Balkan Universal Software Works (BUSW)</p>
+          <p data-i18n="footer.tagline">Independent software studio.</p>
+        </div>
+        <nav aria-label="Footer" data-i18n-attr="aria-label:nav.footer">
+          <h2 class="footer-heading" data-i18n="footer.site">Site</h2>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="products.html" data-i18n="nav.products">Products</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-heading" data-i18n="footer.contact">Contact</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@busoftwareworks.com">contact@busoftwareworks.com</a></li>
+            <li><a href="https://github.com/BUSW-Software" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.instagram.com/balkanuniversalsoftwareworks/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="footer-legal-links">
+        <li><a href="privacy.html" data-i18n="footer.privacy">Privacy policy</a></li>
+        <li><button type="button" class="link-button" data-consent-open data-i18n="footer.cookies">Cookie settings</button></li>
+      </ul>
+      <p class="footer-legal">&copy; 2026 Balkan Universal Software Works (BUSW)</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n-strings.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/consent.js"></script>
+</body>
+</html>

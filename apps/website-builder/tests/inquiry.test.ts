@@ -209,6 +209,29 @@ describe("the contact form", () => {
     expect((window.document.getElementById("inq-message") as HTMLTextAreaElement).value).toBe("");
   });
 
+  it("records the inquiry_sent conversion only after the server confirmed delivery, with no personal data", async () => {
+    const track = vi.fn();
+    const window = open({ fetch: (async () => ({ status: 200, json: async () => ({ ok: true }) })) as Fetch });
+    (window as unknown as { BUSW_CONSENT: { track: typeof track } }).BUSW_CONSENT = { track };
+    fill(window, complete);
+    submit(window);
+    expect(track).not.toHaveBeenCalled();
+    await settle();
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith("inquiry_sent", { inquiry_service: "website" });
+    expect(JSON.stringify(track.mock.calls)).not.toMatch(/Sam|sam@example|bakery/);
+  });
+
+  it("records no conversion when the inquiry was not sent", async () => {
+    const track = vi.fn();
+    const window = open({ fetch: (async () => ({ status: 503, json: async () => ({ ok: false }) })) as Fetch });
+    (window as unknown as { BUSW_CONSENT: { track: typeof track } }).BUSW_CONSENT = { track };
+    fill(window, complete);
+    submit(window);
+    await settle();
+    expect(track).not.toHaveBeenCalled();
+  });
+
   it.each([
     ["the endpoint is missing", { status: 404, json: async () => ({}) }],
     ["delivery is not configured", { status: 503, json: async () => ({ ok: false, error: "not_configured" }) }],
