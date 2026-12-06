@@ -954,6 +954,11 @@ html.i18n-loading body {
   text-decoration-color: var(--accent);
 }
 
+/* WhatsApp links stay hidden until js/whatsapp.js has a number (the .btn rule would otherwise show them). */
+[data-whatsapp][hidden] {
+  display: none;
+}
+
 .footer-legal-links {
   display: flex;
   flex-wrap: wrap;

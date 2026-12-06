@@ -104,7 +104,7 @@ describe.each(PAGES)("%s.html", (page) => {
   it("offers the language selector and loads the scripts in order", () => {
     expect(doc.querySelector("[data-lang-switch]")).toBeTruthy();
     // The consent loader (first in <head>) and the banner (last) are checked separately below.
-    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")!.replace(/^\//, "")).filter((src) => src !== "js/consent-init.js" && src !== "js/consent.js");
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")!.replace(/^\//, "")).filter((src) => src !== "js/consent-init.js" && src !== "js/consent.js" && src !== "js/whatsapp.js");
     // Every page shares three scripts; the contact page adds the inquiry form's.
     expect(scripts).toEqual(page === "contact" ? ["js/i18n-strings.js", "js/i18n.js", "js/main.js", "js/inquiry.js"] : ["js/i18n-strings.js", "js/i18n.js", "js/main.js"]);
   });
