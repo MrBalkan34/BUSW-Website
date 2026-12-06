@@ -5,6 +5,7 @@ All notable changes to the BUSW website are recorded here.
 ## [Unreleased]
 
 ### Added
+- The Flight Companion screenshots are self-hosted (`assets/flight-companion/`, 1600 px JPEG, 75 KB and 62 KB instead of 347 KB and 300 KB PNGs on github.com/user-attachments) on the homepage, Products and the Flight Companion page. Their English and Turkish alt text is unchanged.
 - The header logo is now a 112 px optimised copy (`assets/busw-logo-112.png`, 6.6 KB, shown at 56 px) instead of the 655 KB original, which moved out of the deployed site to `docs/brand/BUSW-logo-source.png`.
 - Google Tag Manager (container `GTM-NSQ73H8C`), for Google Ads: the supplied snippet is the first thing in `<head>` on every page, including both builders (added to their sources and rebuilt). No consent banner or privacy notice exists yet.
 - **"Submit to BUSW" in the Website Builder is connected.** The builder now posts finished projects to `api/submit.js`, which re-validates them, recalculates the price from the builder's own catalogue and emails BUSW the brief as one attached zip (the client's address as Reply-To), answering with a reference only after the email provider accepted it. Failures are shown as "not sent" with a retry and the downloadable brief; projects over about 4 MB (images) are not attempted online. The Products, Request a website and homepage copy, and the FAQ, now describe this. See `docs/SUBMISSION.md`. The server bundle `api/_lib/submission.mjs` is rebuilt by `npm run build` in the builder.
