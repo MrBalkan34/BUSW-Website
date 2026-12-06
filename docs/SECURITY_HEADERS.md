@@ -7,7 +7,7 @@ cd apps/website-builder
 node tools/update-vercel-config.mjs      # rewrites ../../vercel.json
 ```
 
-Run that after changing any **inline script** on any page (the Google tag snippet, the language bootstrap), because the policy
+Run that after changing any **inline script** on any page (the language bootstrap; the Google tag is no longer inline, it is loaded by `js/consent-init.js`), because the policy
 lists the SHA-256 hash of every inline script. A test (`tests/security-headers.test.ts`) fails when `vercel.json` is out of step
 with the pages, and when a page has an inline script the policy would not allow.
 
@@ -57,4 +57,4 @@ When the logs have been clean for a while (and after any Tag Manager container c
 ## Related
 
 - `docs/` is not deployed (see `.vercelignore`).
-- The consent banner and the Google tag loader are described in `docs/CONSENT.md` (added with the consent work).
+- The consent banner and the Google tag loader are described in `docs/CONSENT.md`.

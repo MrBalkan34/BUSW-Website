@@ -25,6 +25,8 @@ window.BUSW_STRINGS = {
     "footer.tagline": "Independent software studio.",
     "footer.site": "Site",
     "footer.contact": "Contact",
+    "footer.privacy": "Privacy policy",
+    "footer.cookies": "Cookie settings",
 
     "meta.index.title": "Balkan Universal Software Works (BUSW)",
     "meta.index.description": "Balkan Universal Software Works (BUSW) builds websites and Electron desktop apps and manages social media. Two co-founders and developers; start with an inquiry or design your website in the builder.",
@@ -320,6 +322,8 @@ window.BUSW_STRINGS = {
     "footer.tagline": "Bağımsız yazılım stüdyosu.",
     "footer.site": "Site",
     "footer.contact": "İletişim",
+    "footer.privacy": "Gizlilik politikası",
+    "footer.cookies": "Çerez ayarları",
 
     "meta.index.title": "Balkan Universal Software Works (BUSW)",
     "meta.index.description": "Balkan Universal Software Works (BUSW) web siteleri ve Electron masaüstü uygulamaları geliştirir, sosyal medya yönetir. İki kurucu ortak ve geliştirici; bir taleple başlayın ya da web sitenizi oluşturucuda tasarlayın.",

@@ -927,6 +927,39 @@ html.i18n-loading body {
   text-decoration-color: var(--accent);
 }
 
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.footer-legal-links a,
+.link-button {
+  padding: 0.15rem 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.footer-legal-links a:hover,
+.link-button:hover {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
+}
+
+.footer-legal-links + .footer-legal {
+  margin-top: var(--space-2);
+}
+
 .footer-legal {
   margin-top: var(--space-4);
   padding-top: var(--space-3);

@@ -103,25 +103,37 @@ describe.each(PAGES)("%s.html", (page) => {
 
   it("offers the language selector and loads the scripts in order", () => {
     expect(doc.querySelector("[data-lang-switch]")).toBeTruthy();
-    // The site's own scripts; the Google tag in <head> is checked separately below.
-    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((src) => !src?.startsWith("https://www.googletagmanager.com/")).map((src) => src?.replace(/^\//, ""));
+    // The consent loader (first in <head>) and the banner (last) are checked separately below.
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")!.replace(/^\//, "")).filter((src) => src !== "js/consent-init.js" && src !== "js/consent.js");
     // Every page shares three scripts; the contact page adds the inquiry form's.
     expect(scripts).toEqual(page === "contact" ? ["js/i18n-strings.js", "js/i18n.js", "js/main.js", "js/inquiry.js"] : ["js/i18n-strings.js", "js/i18n.js", "js/main.js"]);
   });
 });
 
-describe("the Google tag", () => {
-  // Every page, including the two built apps, carries the owner's snippet as the first thing in <head>.
+describe("the consent loader and the Google tag", () => {
+  // Every page, including the two built apps, loads the consent script first in <head> and the banner last in <body>.
+  // Nothing from Google is in the HTML: Tag Manager is requested by js/consent-init.js, and only after the visitor accepts.
   const files = [...PAGES.map((page) => `${page}.html`), "builder/index.html", "electron-builder/index.html"];
 
-  it.each(files)("is first in <head> of %s, exactly once", (file) => {
+  it.each(files)("%s loads consent-init.js first and consent.js last, and has no Google tag of its own", (file) => {
     const doc = new JSDOM(read(file)).window.document;
-    const [loader, inline] = [...doc.head.children];
-    expect(loader?.tagName).toBe("SCRIPT");
-    expect(loader?.getAttribute("src")).toBe("https://www.googletagmanager.com/gtm.js?id=GTM-NSQ73H8C");
-    expect(loader?.hasAttribute("async")).toBe(true);
-    expect(inline?.textContent).toContain("window.dataLayer = window.dataLayer || [];");
-    expect(read(file).split("GTM-NSQ73H8C")).toHaveLength(2);
+    const first = doc.head.children[0];
+    expect(first?.tagName).toBe("SCRIPT");
+    expect(first?.getAttribute("src")).toMatch(/^\/?js\/consent-init\.js$/);
+    expect(first?.hasAttribute("async")).toBe(false);
+    const last = [...doc.body.querySelectorAll("script[src]")].at(-1);
+    expect(last?.getAttribute("src")).toMatch(/^\/?js\/consent\.js$/);
+    expect(read(file)).not.toMatch(/googletagmanager|GTM-NSQ73H8C|<noscript/);
+  });
+
+  it.each(PAGES)("%s has the privacy link and the cookie settings link in its footer", (page) => {
+    const doc = new JSDOM(read(`${page}.html`)).window.document;
+    expect(doc.querySelector('footer a[href$="privacy.html"]')).toBeTruthy();
+    expect(doc.querySelector("footer button[data-consent-open]")).toBeTruthy();
+  });
+
+  it("names the one container, once, in js/consent-init.js", () => {
+    expect(read("js/consent-init.js").split("GTM-NSQ73H8C")).toHaveLength(2);
   });
 });
 
