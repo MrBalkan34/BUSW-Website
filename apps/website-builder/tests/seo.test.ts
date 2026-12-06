@@ -53,3 +53,29 @@ describe("sitemap.xml", () => {
     expect([...urls].sort()).toEqual(indexable.map(addressOf).sort());
   });
 });
+
+describe.each(pages.filter((file) => file !== "404.html" && !isNoindex(file)))("canonical address of %s", (file) => {
+  const doc = new JSDOM(read(file)).window.document;
+
+  it("has exactly one canonical link, in <head>, pointing at the page's own address", () => {
+    const links = doc.querySelectorAll('link[rel="canonical"]');
+    expect(links).toHaveLength(1);
+    expect(links[0]?.parentElement?.tagName).toBe("HEAD");
+    expect(links[0]?.getAttribute("href")).toBe(addressOf(file));
+  });
+
+  it("has an og:url that agrees with the canonical link", () => {
+    const urls = doc.querySelectorAll('meta[property="og:url"]');
+    expect(urls).toHaveLength(1);
+    expect(urls[0]?.getAttribute("content")).toBe(addressOf(file));
+  });
+});
+
+describe("pages that search engines should not index", () => {
+  it("carry no canonical link, so they do not contradict their noindex", () => {
+    for (const file of [...pages.filter(isNoindex), "../../builder/index.html", "../../electron-builder/index.html"].filter((f) => f !== "404.html")) {
+      const html = file.startsWith("..") ? read(file.replace("../../", "")) : read(file);
+      expect(html, file).not.toContain('rel="canonical"');
+    }
+  });
+});

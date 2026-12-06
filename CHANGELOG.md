@@ -5,6 +5,7 @@ All notable changes to the BUSW website are recorded here.
 ## [Unreleased]
 
 ### Added
+- Every public page has a canonical link and an `og:url` pointing at its own address on `https://www.busoftwareworks.com` (the home page at `/`, the others at their `.html` addresses). The builders carry none because they are `noindex`.
 - `robots.txt` and `sitemap.xml` (all public pages, absolute `https://www.busoftwareworks.com` URLs). The canonical host is `www`: Vercel redirects the apex `busoftwareworks.com` to it with a 308, and page addresses end in `.html` (clean URLs such as `/about` return 404). The builders say `noindex` and are left out of the sitemap; `/api/` is disallowed.
 - The Flight Companion screenshots are self-hosted (`assets/flight-companion/`, 1600 px JPEG, 75 KB and 62 KB instead of 347 KB and 300 KB PNGs on github.com/user-attachments) on the homepage, Products and the Flight Companion page. Their English and Turkish alt text is unchanged.
 - The header logo is now a 112 px optimised copy (`assets/busw-logo-112.png`, 6.6 KB, shown at 56 px) instead of the 655 KB original, which moved out of the deployed site to `docs/brand/BUSW-logo-source.png`.
