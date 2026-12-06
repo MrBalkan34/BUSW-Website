@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5174 --strictPort",
-    "build": "tsc --noEmit && vite build && node tools/build-submission-function.mjs",
+    "build": "tsc --noEmit && vite build && node tools/build-submission-function.mjs && node tools/update-site-prices.mjs",
     "build:submission-function": "node tools/build-submission-function.mjs",
     "preview": "vite preview --port 5175 --strictPort",
     "typecheck": "tsc --noEmit",
