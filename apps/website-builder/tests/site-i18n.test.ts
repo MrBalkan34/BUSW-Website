@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
-const PAGES = ["index", "products", "services", "website-request", "electron-request", "social-request", "about", "contact", "flight-companion"] as const;
+const PAGES = ["index", "products", "services", "website-request", "electron-request", "social-request", "about", "contact", "flight-companion", "404"] as const;
 
 /** The public marketing site lives at the repository root, three folders above this file. */
 const ROOT = import.meta.url.slice(0, import.meta.url.indexOf("apps/website-builder/"));
@@ -104,7 +104,7 @@ describe.each(PAGES)("%s.html", (page) => {
   it("offers the language selector and loads the scripts in order", () => {
     expect(doc.querySelector("[data-lang-switch]")).toBeTruthy();
     // The site's own scripts; the Google tag in <head> is checked separately below.
-    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((src) => !src?.startsWith("https://www.googletagmanager.com/"));
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((src) => !src?.startsWith("https://www.googletagmanager.com/")).map((src) => src?.replace(/^\//, ""));
     // Every page shares three scripts; the contact page adds the inquiry form's.
     expect(scripts).toEqual(page === "contact" ? ["js/i18n-strings.js", "js/i18n.js", "js/main.js", "js/inquiry.js"] : ["js/i18n-strings.js", "js/i18n.js", "js/main.js"]);
   });

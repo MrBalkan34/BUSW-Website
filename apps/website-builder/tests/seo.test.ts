@@ -73,9 +73,31 @@ describe.each(pages.filter((file) => file !== "404.html" && !isNoindex(file)))("
 
 describe("pages that search engines should not index", () => {
   it("carry no canonical link, so they do not contradict their noindex", () => {
-    for (const file of [...pages.filter(isNoindex), "../../builder/index.html", "../../electron-builder/index.html"].filter((f) => f !== "404.html")) {
+    for (const file of [...pages.filter(isNoindex), "../../builder/index.html", "../../electron-builder/index.html"]) {
       const html = file.startsWith("..") ? read(file.replace("../../", "")) : read(file);
       expect(html, file).not.toContain('rel="canonical"');
     }
+  });
+});
+
+describe("404.html", () => {
+  const html = read("404.html");
+  const doc = new JSDOM(html).window.document;
+
+  it("is not indexed and not in the sitemap", () => {
+    expect(isNoindex("404.html")).toBe(true);
+    expect(read("sitemap.xml")).not.toContain("404.html");
+  });
+
+  it("works at any address: every reference to the site's own files starts at the root", () => {
+    const refs = [...doc.querySelectorAll("[href], [src]")].map((el) => el.getAttribute("href") ?? el.getAttribute("src") ?? "").filter((ref) => ref && !/^(https?:|mailto:|#)/.test(ref));
+    expect(refs.length).toBeGreaterThan(8);
+    for (const ref of refs) expect(ref.startsWith("/"), ref).toBe(true);
+  });
+
+  it("links back to the homepage and says so in English and Turkish", () => {
+    expect(doc.querySelector('main a[href="/"]')).toBeTruthy();
+    expect(doc.querySelector("h1")?.textContent).toBe("Page not found");
+    expect(read("js/i18n-strings.js")).toContain('"nf.title": "Sayfa bulunamadı"');
   });
 });

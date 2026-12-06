@@ -297,6 +297,12 @@ window.BUSW_STRINGS = {
     "inq.msg.copy": "Copy the message",
     "inq.msg.copied": "Copied to the clipboard.",
     "inq.msg.mailSubject": "Project inquiry",
+    "meta.404.title": "Page not found — Balkan Universal Software Works",
+    "meta.404.description": "The page you were looking for could not be found. Go to the Balkan Universal Software Works (BUSW) homepage.",
+    "nf.title": "Page not found",
+    "nf.lede": "The page you are looking for does not exist, or it has moved. Check the address, or go back to the homepage.",
+    "nf.home": "Back to the homepage",
+    "nf.try": "Or try one of these",
   },
 
   tr: {
@@ -586,5 +592,11 @@ window.BUSW_STRINGS = {
     "inq.msg.copy": "Mesajı kopyala",
     "inq.msg.copied": "Panoya kopyalandı.",
     "inq.msg.mailSubject": "Proje talebi",
+    "meta.404.title": "Sayfa bulunamadı — Balkan Universal Software Works",
+    "meta.404.description": "Aradığınız sayfa bulunamadı. Balkan Universal Software Works (BUSW) ana sayfasına gidin.",
+    "nf.title": "Sayfa bulunamadı",
+    "nf.lede": "Aradığınız sayfa mevcut değil ya da taşınmış. Adresi kontrol edin ya da ana sayfaya dönün.",
+    "nf.home": "Ana sayfaya dön",
+    "nf.try": "Ya da bunlardan birini deneyin",
   },
 };
