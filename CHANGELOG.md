@@ -5,6 +5,7 @@ All notable changes to the BUSW website are recorded here.
 ## [Unreleased]
 
 ### Added
+- Security headers in a generated `vercel.json`: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` (enforced) and a Content Security Policy in **Report-Only** mode (inline scripts allowed by hash, no `'unsafe-inline'` for scripts, Google Tag Manager and Ads domains, `data:` images only for the builders). Violations are logged by a new `/api/csp-report` endpoint. Tested against every page, both builders, the contact form and a submission with the policy active; the builders also got a favicon link. See `docs/SECURITY_HEADERS.md`.
 - A branded `404.html` in English and Turkish with a link home (Vercel serves it, with a 404 status, for any unknown address). It uses root-relative references so it renders at any depth, is `noindex`, and is not in the sitemap.
 - Every public page has a canonical link and an `og:url` pointing at its own address on `https://www.busoftwareworks.com` (the home page at `/`, the others at their `.html` addresses). The builders carry none because they are `noindex`.
 - `robots.txt` and `sitemap.xml` (all public pages, absolute `https://www.busoftwareworks.com` URLs). The canonical host is `www`: Vercel redirects the apex `busoftwareworks.com` to it with a 308, and page addresses end in `.html` (clean URLs such as `/about` return 404). The builders say `noindex` and are left out of the sitemap; `/api/` is disallowed.

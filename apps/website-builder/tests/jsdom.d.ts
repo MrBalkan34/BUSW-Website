@@ -14,3 +14,7 @@ declare module "node:fs" {
 declare module "node:module" {
   export function createRequire(url: string): (id: string) => unknown;
 }
+
+declare module "node:crypto" {
+  export function createHash(algorithm: string): { update(data: string): { digest(encoding: "base64"): string } };
+}
