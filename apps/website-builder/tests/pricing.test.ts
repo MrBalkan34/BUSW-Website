@@ -9,10 +9,10 @@ import { newPage, studio, withCountry, withHomeSections, withPages } from "./hel
 
 /** The approved prices, transcribed independently of the catalogue, in whole currency units. */
 const APPROVED: [ItemId, number, number, number][] = [
-  ["base-website", 399, 19900, 359],
-  ["additional-page", 75, 3750, 69],
+  ["base-website", 399, 9900, 359],
+  ["additional-page", 75, 2500, 69],
   ["additional-section", 25, 1250, 25],
-  ["custom-page-layout", 150, 7500, 135],
+  ["custom-page-layout", 150, 5000, 135],
   ["copywriting-page", 75, 3750, 69],
   ["image-preparation-batch", 40, 2000, 35],
   ["photo-gallery", 60, 3000, 55],
@@ -118,7 +118,7 @@ describe("regions", () => {
 describe("base price and region switching", () => {
   it.each([
     ["US", 39900, "USD"],
-    ["TR", 1990000, "TRY"],
+    ["TR", 990000, "TRY"],
     ["DE", 35900, "EUR"],
     ["JP", 35900, "EUR"],
   ])("a single-page site in %s costs the base price only (%i minor units, %s)", (country, total, currency) => {
@@ -193,7 +193,7 @@ describe("custom page layout replaces the additional-page charge", () => {
   it("prices a mix of standard and custom pages correctly in every currency", () => {
     const project = withPages(studio(), newPage("A", "a"), newPage("B", "b"), newPage("C", "c", 1, { customLayout: true }));
     expect(calculateEstimate(withCountry(project, "US")).oneTimeTotalMinor).toBe(39900 + 2 * 7500 + 15000);
-    expect(calculateEstimate(withCountry(project, "TR")).oneTimeTotalMinor).toBe(1990000 + 2 * 375000 + 750000);
+    expect(calculateEstimate(withCountry(project, "TR")).oneTimeTotalMinor).toBe(990000 + 2 * 250000 + 500000);
     expect(calculateEstimate(withCountry(project, "GB")).oneTimeTotalMinor).toBe(35900 + 2 * 6900 + 13500);
   });
 
@@ -360,7 +360,7 @@ describe("worked example", () => {
 
   it.each([
     ["US", 159400, 4900],
-    ["TR", 7965000, 245000],
+    ["TR", 6465000, 245000],
     ["NL", 144500, 4500],
   ])("totals correctly in %s (hand-calculated)", (country, oneTime, monthly) => {
     const e = calculateEstimate(withCountry(project(), country));

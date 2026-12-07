@@ -1,5 +1,6 @@
 import { useI18n } from "../i18n/I18nProvider";
-import { EXCLUSION_KEYS, itemLabel, itemUnit, quoteLabel, regionLabel } from "../i18n/labels";
+import { exclusionKeysFor, itemLabel, itemUnit, quoteLabel, regionLabel } from "../i18n/labels";
+import { ANNUAL_HOSTING_AND_DOMAIN } from "../pricing/catalogue";
 import type { EstimateLine } from "../pricing/estimate";
 import { formatMoney, formatTotal } from "../pricing/format";
 import { countryName, type Region } from "../pricing/regions";
@@ -46,7 +47,8 @@ export function EstimatePanel({ headingLevel = 2, idPrefix = "estimate" }: { hea
 
   const oneTime = estimate.lines.filter((l) => l.billing === "one-time");
   const monthly = estimate.lines.filter((l) => l.billing === "monthly");
-  const exclusions = EXCLUSION_KEYS.map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+  const exclusions = exclusionKeysFor(region.id).map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+  const annual = ANNUAL_HOSTING_AND_DOMAIN[region.id];
 
   return (
     <section className="estimate" aria-labelledby={headingId}>
@@ -105,6 +107,7 @@ export function EstimatePanel({ headingLevel = 2, idPrefix = "estimate" }: { hea
           <strong>{t("estimate.notice")}</strong>
         </p>
         <p>{t("estimate.tax")}</p>
+        {annual !== undefined && <p>{t("estimate.annual", { amount: formatMoney(annual, region) })}</p>}
         <p>{t("estimate.exclusions", { list: exclusions })}</p>
         {estimate.hourlyRateMinor !== null && <p>{t("estimate.hourly", { rate: formatMoney(estimate.hourlyRateMinor, region), currency: region.currency })}</p>}
         <p>{t("estimate.addonsNote")}</p>

@@ -2,7 +2,7 @@ import type { QuoteId } from "../model/types";
 import type { RegionId } from "./regions";
 
 /** Bump when any price or scope changes. It is recorded on every submission. */
-export const CATALOGUE_VERSION = "2026-10.1";
+export const CATALOGUE_VERSION = "2026-12.1";
 
 export const ITEM_IDS = [
   "base-website",
@@ -53,10 +53,10 @@ const item = (
 ): CatalogueItem => ({ id, label, unit, billing, scope, prices: { us, tr, intl } });
 
 export const CATALOGUE: Record<ItemId, CatalogueItem> = {
-  "base-website": item("base-website", "Base website", "website", "one-time", "One template-based page with up to six sections, your text and images, responsive desktop and mobile layouts, one standard contact form, basic page titles and descriptions, deployment to one hosting account, and two consolidated revision rounds. Mobile support, HTTPS, basic accessibility and correction of defects in delivered work are included.", 39900, 1990000, 35900),
-  "additional-page": item("additional-page", "Additional page", "page", "one-time", "Up to six sections using the selected design.", 7500, 375000, 6900),
+  "base-website": item("base-website", "Base website", "website", "one-time", "One template-based page with up to six sections, your text and images, responsive desktop and mobile layouts, one standard contact form, basic page titles and descriptions, deployment to one hosting account, and two consolidated revision rounds. Mobile support, HTTPS, basic accessibility and correction of defects in delivered work are included.", 39900, 990000, 35900),
+  "additional-page": item("additional-page", "Additional page", "page", "one-time", "Up to six sections using the selected design.", 7500, 250000, 6900),
   "additional-section": item("additional-section", "Additional section", "section", "one-time", "A section beyond the six included on each standard page.", 2500, 125000, 2500),
-  "custom-page-layout": item("custom-page-layout", "Custom page layout", "page", "one-time", "Replaces the additional-page charge for that page. It is never charged together with it.", 15000, 750000, 13500),
+  "custom-page-layout": item("custom-page-layout", "Custom page layout", "page", "one-time", "Replaces the additional-page charge for that page. It is never charged together with it.", 15000, 500000, 13500),
   "copywriting-page": item("copywriting-page", "Copywriting", "page", "one-time", "Up to 500 words per page, with one revision.", 7500, 375000, 6900),
   "image-preparation-batch": item("image-preparation-batch", "Image preparation", "batch", "one-time", "Up to 20 supplied images per batch.", 4000, 200000, 3500),
   "photo-gallery": item("photo-gallery", "Photo gallery", "gallery", "one-time", "Up to 30 supplied images.", 6000, 300000, 5500),
@@ -80,6 +80,12 @@ export interface QuoteItem {
   hint: string;
 }
 
+/**
+ * Regions where the website comes with its first year of hosting and domain, and what each later year costs (static-site
+ * hosting, domain renewal and up to 30 minutes of edits a year). Shown beside the estimate, never added to a total.
+ */
+export const ANNUAL_HOSTING_AND_DOMAIN: Partial<Record<RegionId, number>> = { tr: 350000 };
+
 /** Work that is never priced automatically. Requesting it adds no amount to the estimate. */
 export const QUOTE_ITEMS: readonly QuoteItem[] = [
   { id: "online-store", label: "Online store", hint: "Selling products or services on the site." },
@@ -102,4 +108,6 @@ export const EXCLUSIONS = [
   "Translation services",
   "Other third-party fees",
 ] as const;
+/** What the estimate leaves out for a region: where the domain comes with the website, it is not listed. */
+export const exclusionsFor = (region: RegionId | undefined): string[] => EXCLUSIONS.filter((e) => !(region && ANNUAL_HOSTING_AND_DOMAIN[region] && e === "Domain registration"));
 export const EXCLUSIONS_NOTICE = `Not included, and quoted separately if needed: ${EXCLUSIONS.map((e) => e.toLowerCase()).join(", ")}.`;

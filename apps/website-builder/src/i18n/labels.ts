@@ -1,5 +1,5 @@
 import type { QuoteId, SectionType, FontId, PaletteId } from "../model/types";
-import type { ItemId } from "../pricing/catalogue";
+import { ANNUAL_HOSTING_AND_DOMAIN, type ItemId } from "../pricing/catalogue";
 import type { RegionId } from "../pricing/regions";
 import type { TranslateFn } from "./translate";
 
@@ -33,3 +33,5 @@ export function startingPointLabel(t: TranslateFn, id: string | null): string {
 
 /** The work an estimate never includes, in display order (`estimate.exclusion.<name>` in the translation files). */
 export const EXCLUSION_KEYS = ["domain", "email", "plugins", "stock", "translation", "thirdParty"] as const;
+/** The same rule as the catalogue's exclusionsFor: where the domain comes with the website, it is not listed. */
+export const exclusionKeysFor = (region: RegionId) => EXCLUSION_KEYS.filter((key) => !(ANNUAL_HOSTING_AND_DOMAIN[region] && key === "domain"));

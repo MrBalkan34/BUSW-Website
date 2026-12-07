@@ -3,7 +3,7 @@ import { useI18n } from "../i18n/I18nProvider";
 import { itemLabel, itemScope, itemUnit, quoteHint, quoteLabel } from "../i18n/labels";
 import { newId } from "../model/ids";
 import { INCLUDED_SECTIONS_PER_PAGE, LIMITS, type ExtraLanguage, type HostingChoice, type QuoteId } from "../model/types";
-import { CATALOGUE, QUOTE_ITEMS, type ItemId } from "../pricing/catalogue";
+import { ANNUAL_HOSTING_AND_DOMAIN, CATALOGUE, QUOTE_ITEMS, type ItemId } from "../pricing/catalogue";
 import { designCounts } from "../pricing/estimate";
 import { formatMoney } from "../pricing/format";
 import { EstimatePanel } from "./EstimatePanel";
@@ -14,6 +14,7 @@ export function AddonsStep() {
   const { t, formatNumber } = useI18n();
   const { addons } = project.order;
   const region = estimate.region;
+  const annual = region ? ANNUAL_HOSTING_AND_DOMAIN[region.id] : undefined;
   const counts = designCounts(project);
   const hasGallerySection = project.pages.some((p) => p.sections.some((s) => s.type === "gallery"));
 
@@ -33,7 +34,9 @@ export function AddonsStep() {
   const toggleQuote = (id: QuoteId, on: boolean) => set("quoteRequests", on ? [...addons.quoteRequests, id] : addons.quoteRequests.filter((q) => q !== id));
 
   const hostingOptions: [HostingChoice, string, string, ItemId | null][] = [
-    ["none", t("addons.hosting.none"), t("addons.hosting.noneHint"), null],
+    annual !== undefined && region
+      ? ["none", t("addons.hosting.annual"), t("addons.hosting.annualHint", { amount: formatMoney(annual, region) }), null]
+      : ["none", t("addons.hosting.none"), t("addons.hosting.noneHint"), null],
     ["hosting", itemLabel(t, "managed-hosting-month"), scope("managed-hosting-month"), "managed-hosting-month"],
     ["care", itemLabel(t, "website-care-month"), scope("website-care-month"), "website-care-month"],
   ];

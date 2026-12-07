@@ -3,7 +3,7 @@ import { createRequire } from "module";
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 // src/pricing/catalogue.ts
 /** Bump when any price or scope changes. It is recorded on every submission. */
-var CATALOGUE_VERSION = "2026-10.1";
+var CATALOGUE_VERSION = "2026-12.1";
 var ITEM_IDS = [
 	"base-website",
 	"additional-page",
@@ -38,10 +38,10 @@ var item = (id, label, unit, billing, scope, us, tr, intl) => ({
 	}
 });
 var CATALOGUE = {
-	"base-website": item("base-website", "Base website", "website", "one-time", "One template-based page with up to six sections, your text and images, responsive desktop and mobile layouts, one standard contact form, basic page titles and descriptions, deployment to one hosting account, and two consolidated revision rounds. Mobile support, HTTPS, basic accessibility and correction of defects in delivered work are included.", 39900, 199e4, 35900),
-	"additional-page": item("additional-page", "Additional page", "page", "one-time", "Up to six sections using the selected design.", 7500, 375e3, 6900),
+	"base-website": item("base-website", "Base website", "website", "one-time", "One template-based page with up to six sections, your text and images, responsive desktop and mobile layouts, one standard contact form, basic page titles and descriptions, deployment to one hosting account, and two consolidated revision rounds. Mobile support, HTTPS, basic accessibility and correction of defects in delivered work are included.", 39900, 99e4, 35900),
+	"additional-page": item("additional-page", "Additional page", "page", "one-time", "Up to six sections using the selected design.", 7500, 25e4, 6900),
 	"additional-section": item("additional-section", "Additional section", "section", "one-time", "A section beyond the six included on each standard page.", 2500, 125e3, 2500),
-	"custom-page-layout": item("custom-page-layout", "Custom page layout", "page", "one-time", "Replaces the additional-page charge for that page. It is never charged together with it.", 15e3, 75e4, 13500),
+	"custom-page-layout": item("custom-page-layout", "Custom page layout", "page", "one-time", "Replaces the additional-page charge for that page. It is never charged together with it.", 15e3, 5e5, 13500),
 	"copywriting-page": item("copywriting-page", "Copywriting", "page", "one-time", "Up to 500 words per page, with one revision.", 7500, 375e3, 6900),
 	"image-preparation-batch": item("image-preparation-batch", "Image preparation", "batch", "one-time", "Up to 20 supplied images per batch.", 4e3, 2e5, 3500),
 	"photo-gallery": item("photo-gallery", "Photo gallery", "gallery", "one-time", "Up to 30 supplied images.", 6e3, 3e5, 5500),
@@ -58,6 +58,11 @@ var CATALOGUE = {
 	"managed-hosting-month": item("managed-hosting-month", "Managed static-site hosting", "month", "monthly", "Hosting for your finished static site.", 1500, 75e3, 1500),
 	"website-care-month": item("website-care-month", "Website care including hosting", "month", "monthly", "Hosting plus up to 30 minutes of content edits each month. Unused time does not roll over.", 4900, 245e3, 4500)
 };
+/**
+* Regions where the website comes with its first year of hosting and domain, and what each later year costs (static-site
+* hosting, domain renewal and up to 30 minutes of edits a year). Shown beside the estimate, never added to a total.
+*/
+var ANNUAL_HOSTING_AND_DOMAIN = { tr: 35e4 };
 /** Work that is never priced automatically. Requesting it adds no amount to the estimate. */
 var QUOTE_ITEMS = [
 	{
@@ -107,6 +112,8 @@ var EXCLUSIONS = [
 	"Translation services",
 	"Other third-party fees"
 ];
+/** What the estimate leaves out for a region: where the domain comes with the website, it is not listed. */
+var exclusionsFor = (region) => EXCLUSIONS.filter((e) => !(region && ANNUAL_HOSTING_AND_DOMAIN[region] && e === "Domain registration"));
 `${EXCLUSIONS.map((e) => e.toLowerCase()).join(", ")}`;
 // src/pricing/format.ts
 /** Formats integer minor units for a region, e.g. "$399", "₺19.900" or "€359.50". */
@@ -892,6 +899,8 @@ var EXCLUSION_KEYS = [
 	"translation",
 	"thirdParty"
 ];
+/** The same rule as the catalogue's exclusionsFor: where the domain comes with the website, it is not listed. */
+var exclusionKeysFor = (region) => EXCLUSION_KEYS.filter((key) => !(ANNUAL_HOSTING_AND_DOMAIN[region] && key === "domain"));
 // node_modules/react/cjs/react.production.js
 /**
 * @license React
@@ -2396,6 +2405,8 @@ var CATALOGUES = {
 		"addons.revisionsHint": "Two consolidated rounds are included. Rounds: {scope}",
 		"addons.hostingLegend": "Hosting and website care (optional, billed monthly)",
 		"addons.hostingHint": "Neither is needed to submit your website. You can choose one, not both.",
+		"addons.hosting.annual": "Annual hosting and domain",
+		"addons.hosting.annualHint": "The first year is included with your website, then {amount} per year.",
 		"addons.hosting.none": "No hosting from BUSW",
 		"addons.hosting.noneHint": "I will arrange hosting myself, or decide later.",
 		"addons.perMonthSuffix": ": {price} per month",
@@ -2511,6 +2522,7 @@ var CATALOGUES = {
 		"estimate.quoteSeparately": "BUSW will quote it separately.",
 		"estimate.notice": "Estimated price. BUSW confirms scope and price after reviewing your submission, before any work starts.",
 		"estimate.tax": "Applicable taxes are not included and are itemized in the final quote.",
+		"estimate.annual": "Hosting and domain: the first year is included with your website, with up to 30 minutes of edits. From the second year it is {amount} per year.",
 		"estimate.exclusions": "Not included, and quoted separately if needed: {list}.",
 		"estimate.exclusion.domain": "domain registration",
 		"estimate.exclusion.email": "email subscriptions",
@@ -2960,6 +2972,8 @@ var CATALOGUES = {
 		"addons.revisionsHint": "İki birleştirilmiş tur dahildir. Turlar: {scope}",
 		"addons.hostingLegend": "Barındırma ve web sitesi bakımı (isteğe bağlı, aylık faturalanır)",
 		"addons.hostingHint": "Web sitenizi göndermek için ikisine de gerek yok. Birini seçebilirsiniz, ikisini birden değil.",
+		"addons.hosting.annual": "Yıllık barındırma ve alan adı",
+		"addons.hosting.annualHint": "İlk yıl web sitenize dahildir, sonrasında yılda {amount}.",
 		"addons.hosting.none": "BUSW'dan barındırma yok",
 		"addons.hosting.noneHint": "Barındırmayı kendim ayarlayacağım ya da sonra karar vereceğim.",
 		"addons.perMonthSuffix": ": ayda {price}",
@@ -3075,6 +3089,7 @@ var CATALOGUES = {
 		"estimate.quoteSeparately": "BUSW bunun için ayrıca teklif verecek.",
 		"estimate.notice": "Tahmini fiyattır. BUSW, gönderiminizi inceledikten sonra, işe başlamadan önce kapsamı ve fiyatı onaylar.",
 		"estimate.tax": "Geçerli vergiler dahil değildir; nihai teklifte kalem kalem gösterilir.",
+		"estimate.annual": "Barındırma ve alan adı: ilk yıl, 30 dakikaya kadar düzenlemeyle birlikte web sitenize dahildir. İkinci yıldan itibaren yılda {amount}.",
 		"estimate.exclusions": "Dahil değildir, gerekirse ayrıca teklif edilir: {list}.",
 		"estimate.exclusion.domain": "alan adı kaydı",
 		"estimate.exclusion.email": "e-posta abonelikleri",
@@ -3861,7 +3876,7 @@ function buildSubmission(project, options) {
 				notices: {
 					estimate: ESTIMATE_NOTICE,
 					tax: TAX_NOTICE,
-					exclusions: [...EXCLUSIONS]
+					exclusions: exclusionsFor(estimate.region?.id)
 				}
 			}
 		},
@@ -3910,7 +3925,8 @@ function briefHtml(payload, i18n = english) {
 	const rows = (lines) => lines.map((l) => `<tr><td>${e(isItemId(l.id) ? itemLabel(t, l.id) : l.label)}</td><td>${i18n.formatNumber(l.quantity)} ${e(isItemId(l.id) ? itemUnit(t, l.id) : l.unit)}</td><td class="n">${money(l.unitPriceMinor)}</td><td class="n">${money(l.totalMinor)}</td></tr>`).join("");
 	const pages = s.design.pages.map((p) => `<li><strong>${e(p.title)}</strong> (${e(p.slug)}.html), ${e(sectionCount(p.sections.length))}${p.customLayout ? e(t("brief.customLayoutRequested")) : ""}${p.copywriting ? e(t("brief.copywritingRequested")) : ""}</li>`).join("");
 	const selections = selectionSummary(s.addons, t);
-	const exclusions = EXCLUSION_KEYS.map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+	const exclusions = exclusionKeysFor(region.id).map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+	const annual = ANNUAL_HOSTING_AND_DOMAIN[region.id];
 	return `<!doctype html>
 <html lang="${i18n.locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(t("brief.title", { business: s.client.businessName }))}</title>
@@ -3951,6 +3967,7 @@ ${s.pricing.quoteOnly.length ? `<h2>${e(t("brief.quoteRequests"))}</h2><ul>${s.p
 <tfoot><tr><th colspan="3">${e(t("estimate.oneTimeTotal"))}</th><th class="n">${formatTotal(s.pricing.oneTimeTotalMinor, region)}</th></tr></tfoot></table>
 ${monthly.length ? `<table style="margin-top:1rem"><tbody>${rows(monthly)}</tbody><tfoot><tr><th colspan="3">${e(t("estimate.monthlyTotal"))}</th><th class="n">${formatTotal(s.pricing.monthlyTotalMinor, region)}</th></tr></tfoot></table>` : ""}
 <p>${e(t("estimate.notice"))} ${e(t("estimate.tax"))}</p>
+${annual !== void 0 ? `<p>${e(t("estimate.annual", { amount: money(annual) }))}</p>` : ""}
 <p>${e(t("brief.notIncluded", { list: exclusions }))}</p>
 ${s.pricing.hourlyRateMinor !== null ? `<p>${e(t("brief.hourly", {
 		rate: money(s.pricing.hourlyRateMinor),

@@ -62,7 +62,7 @@ const priced = (id: ItemId, label: string, unit: string, billing: Billing, hours
   prices: { us: hours * HOURLY_RATE.us, tr: hours * HOURLY_RATE.tr, intl: hours * HOURLY_RATE.intl },
 });
 
-/** Only the base package is rounded to a ...99 / ...49 price, like the Website Builder's $399 / ₺19.900 / €359. */
+/** Only the base package is rounded to a ...99 / ...49 price, like the Website Builder's $399 / €359. */
 const BASE_PRICES: Record<RegionId, number> = { us: 119900, tr: 5990000, intl: 104900 };
 
 export const CATALOGUE: Record<ItemId, CatalogueItem> = {

@@ -1,7 +1,7 @@
 import { referencedAssetIds } from "../model/order";
 import { TEMPLATES } from "../templates/templates";
 import type { Addons, Asset, ClientDetails, Page, Project, SiteSettings, ThemeSettings, HeaderProps, FooterProps } from "../model/types";
-import { ESTIMATE_NOTICE, EXCLUSIONS, TAX_NOTICE } from "../pricing/catalogue";
+import { ESTIMATE_NOTICE, exclusionsFor, TAX_NOTICE } from "../pricing/catalogue";
 import { calculateEstimate, type Estimate } from "../pricing/estimate";
 import { countryName, type CurrencyCode, type RegionId } from "../pricing/regions";
 
@@ -137,7 +137,7 @@ export function buildSubmission(project: Project, options: SnapshotOptions): Sub
         monthlyTotalMinor: estimate.monthlyTotalMinor,
         quoteOnly: estimate.quoteOnly.map(({ id, label }) => ({ id, label })),
         hourlyRateMinor: estimate.hourlyRateMinor,
-        notices: { estimate: ESTIMATE_NOTICE, tax: TAX_NOTICE, exclusions: [...EXCLUSIONS] },
+        notices: { estimate: ESTIMATE_NOTICE, tax: TAX_NOTICE, exclusions: exclusionsFor(estimate.region?.id) },
       },
     },
     assetData,

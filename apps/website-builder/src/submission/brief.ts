@@ -1,10 +1,10 @@
 import { strToU8, zipSync } from "fflate";
 import { escapeHtml } from "../export/escape";
-import { EXCLUSION_KEYS, fontLabel, itemLabel, itemUnit, paletteLabel, quoteLabel, regionLabel, startingPointLabel } from "../i18n/labels";
+import { exclusionKeysFor, fontLabel, itemLabel, itemUnit, paletteLabel, quoteLabel, regionLabel, startingPointLabel } from "../i18n/labels";
 import { english, type TranslateFn, type Translator } from "../i18n/translate";
 import { pruneAssets } from "../model/reducer";
 import type { Addons, Project, QuoteId } from "../model/types";
-import { ITEM_IDS, QUOTE_ITEMS, type ItemId } from "../pricing/catalogue";
+import { ANNUAL_HOSTING_AND_DOMAIN, ITEM_IDS, QUOTE_ITEMS, type ItemId } from "../pricing/catalogue";
 import { formatMoney, formatTotal } from "../pricing/format";
 import { countryName, REGIONS } from "../pricing/regions";
 import { assetFileName, type SubmissionPayload } from "./snapshot";
@@ -61,7 +61,8 @@ export function briefHtml(payload: SubmissionPayload, i18n: Translator = english
     .join("");
 
   const selections = selectionSummary(s.addons, t);
-  const exclusions = EXCLUSION_KEYS.map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+  const exclusions = exclusionKeysFor(region.id).map((key) => t(`estimate.exclusion.${key}`)).join(", ");
+  const annual = ANNUAL_HOSTING_AND_DOMAIN[region.id];
 
   return `<!doctype html>
 <html lang="${i18n.locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,6 +97,7 @@ ${s.pricing.quoteOnly.length ? `<h2>${e(t("brief.quoteRequests"))}</h2><ul>${s.p
 <tfoot><tr><th colspan="3">${e(t("estimate.oneTimeTotal"))}</th><th class="n">${formatTotal(s.pricing.oneTimeTotalMinor, region)}</th></tr></tfoot></table>
 ${monthly.length ? `<table style="margin-top:1rem"><tbody>${rows(monthly)}</tbody><tfoot><tr><th colspan="3">${e(t("estimate.monthlyTotal"))}</th><th class="n">${formatTotal(s.pricing.monthlyTotalMinor, region)}</th></tr></tfoot></table>` : ""}
 <p>${e(t("estimate.notice"))} ${e(t("estimate.tax"))}</p>
+${annual !== undefined ? `<p>${e(t("estimate.annual", { amount: money(annual) }))}</p>` : ""}
 <p>${e(t("brief.notIncluded", { list: exclusions }))}</p>
 ${s.pricing.hourlyRateMinor !== null ? `<p>${e(t("brief.hourly", { rate: money(s.pricing.hourlyRateMinor), currency: s.location.currency }))}</p>` : ""}
 <p>${e(t("brief.addonsNote"))}</p>
